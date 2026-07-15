@@ -1,0 +1,36 @@
+{
+  "name": "internshield",
+  "version": "0.1.0",
+  "private": true,
+  "description": "InternShield — verify internship and company legitimacy before you pay a fee or share your data. Analyzes domains, SSL, contact info, scam keywords, and offer letters to generate a trust score.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --import tsx --test tests/unit/*.test.ts",
+    "postinstall": "node scripts/copy-pdf-worker.mjs && node scripts/copy-ocr-assets.mjs",
+    "sync-known-entities": "node scripts/sync-known-entities.mjs"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "^1.0.0",
+    "@vercel/postgres": "^0.10.0",
+    "jspdf": "^4.2.1",
+    "next": "16.2.9",
+    "pdfjs-dist": "^5.4.624",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.0",
+    "typescript": "^5"
+  }
+}

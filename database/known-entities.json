@@ -1,0 +1,46 @@
+{
+  "_readme": [
+    "This is the editable source file for InternShield's curated knowledge base.",
+    "To update: edit this file directly (or replace it wholesale), then run:",
+    "    npm run sync-known-entities",
+    "That loads it into Postgres so the live app picks up changes immediately —",
+    "no app redeploy needed for data changes, only for code changes.",
+    "",
+    "Each entity needs:",
+    "  id            - stable lowercase-kebab identifier, never reuse/change once published",
+    "  companyName   - display name",
+    "  domains       - lowercase domains this entity is known by (no 'www.', no protocol)",
+    "  aliases       - other names/spellings this entity goes by",
+    "  verdict       - one of: verified_legitimate | certification_mill | known_scam | caution",
+    "  category      - one of: internship_provider | certification_body | training_institute | other",
+    "  summary       - one or two honest sentences a curator would stand behind",
+    "  sources       - URLs backing the verdict (accreditation pages, news coverage, etc.)",
+    "                  Leave empty only for entries sourced from verified community reports.",
+    "  addedAt/updatedAt - ISO date strings",
+    "",
+    "IMPORTANT: 'certification_mill' and 'known_scam' verdicts are reputational claims.",
+    "Only add an entry under those verdicts if you have a source you would defend publicly",
+    "(news coverage, regulatory action, an accreditation body's own denial list, or multiple",
+    "corroborating community reports). When in doubt, use 'caution' instead and explain why",
+    "in the summary — it's a softer claim ('be careful, here's why') vs. a flat accusation.",
+    "Reviews (entity_reviews table) are a separate, lower-stakes layer for individual",
+    "experiences and are not edited through this file — see /submit and the review API."
+  ],
+  "entities": [
+    {
+      "id": "niit-university",
+      "companyName": "NIIT University",
+      "domains": ["niituniversity.in", "niit.com"],
+      "aliases": ["NIIT", "NU Alwar"],
+      "verdict": "verified_legitimate",
+      "category": "internship_provider",
+      "summary": "UGC-recognized university with NBA and NIRF accreditation. Offers structured summer internships and a 6-month Industry Practice program with 700+ industry partners; certificates and internships are tied to an accredited degree program, not sold standalone.",
+      "sources": [
+        "https://niituniversity.in/advantage-nu/internships-industry-practice",
+        "https://niituniversity.in/placements/placement-process/summer-internships"
+      ],
+      "addedAt": "2026-06-22",
+      "updatedAt": "2026-06-22"
+    }
+  ]
+}

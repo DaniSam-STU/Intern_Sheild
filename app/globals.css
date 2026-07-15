@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --shield-navy: #0D1B2A;
+  --shield-blue: #1B4F72;
+  --shield-accent: #00C9A7;
+  --shield-warn: #F4A261;
+  --shield-danger: #E63946;
+  --shield-safe: #2DC653;
+  --shield-bg: #F0F4F8;
+  --shield-card: #FFFFFF;
+  --shield-border: #E2E8F0;
+  --shield-muted: #64748B;
+  --shield-text: #1E293B;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--shield-bg);
+  color: var(--shield-text);
+  -webkit-font-smoothing: antialiased;
+}
+.font-sans {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@keyframes ring-fill {
+  from { stroke-dashoffset: 314; }
+  to   { stroke-dashoffset: var(--offset); }
+}
+.trust-ring circle.progress {
+  animation: ring-fill 1.4s ease-out forwards;
+  stroke-linecap: round;
+}
+
+@keyframes shield-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.05); }
+}
+.scanning-pulse { animation: shield-pulse 1.5s ease-in-out infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.4s ease-out both; }
+
+.card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+
+.badge-safe       { background: #DCFCE7; color: #15803D; border: 1px solid #86EFAC; }
+.badge-low_risk   { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
+.badge-suspicious { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+.badge-high_risk  { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
